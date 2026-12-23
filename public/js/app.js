@@ -846,11 +846,11 @@ async function signinFallback(a, ac, em, pw) {
 // ======================================================================
 
 // Draw the screen where the 6-digit code is typed.
-function otpView() {
-  return '<div style="padding-top:6vh"><div style="text-align:center;margin-bottom:18px"><div class="logo" style="font-size:30px">📅 Uni<b>Sync</b></div></div><div class="card"><h2 style="margin-bottom:6px">Verify your email</h2><p class="sub" style="margin-bottom:14px">We sent a 6-digit code to <b>' +
-      esc(A.email) + '</b>. It expires in 10 minutes.</p>' + inp("o-c", "6-digit code", "text") +
-      '<button class="btn full" data-act="otpok">Verify</button><button class="btn ghost full" style="margin-top:0!important" data-act="otprs">Resend code</button><button class="btn ghost full" style="margin-top:0!important" data-act="otpskip">Verify later</button></div></div>';
-}
+//function otpView() {
+//  return '<div style="padding-top:6vh"><div style="text-align:center;margin-bottom:18px"><div class="logo" style="font-size:30px">📅 Uni<b>Sync</b></div></div><div class="card"><h2 style="margin-bottom:6px">Verify your email</h2><p class="sub" style="margin-bottom:14px">We sent a 6-digit code to <b>' +
+//      esc(A.email) + '</b>. It expires in 10 minutes.</p>' + inp("o-c", "6-digit code", "text") +
+//      '<button class="btn full" data-act="otpok">Verify</button><button class="btn ghost full" style="margin-top:0!important" data-act="otprs">Resend code</button><button class="btn ghost full" style="margin-top:0!important" data-act="otpskip">Verify later</button></div></div>';
+//}
 
 // Make the code box show a number keyboard on phones.
 function fixOtp() {
