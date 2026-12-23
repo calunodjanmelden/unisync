@@ -723,7 +723,7 @@ function auth() {
   var up = S.ob === "up";
   return '<div style="padding-top:7vh"><div style="text-align:center;margin-bottom:22px"><div class="logo" style="font-size:38px">📅 Uni<b>Sync</b></div><p class="sub" style="margin-top:6px">Your Campus, In Sync.</p></div><div class="card"><h2 style="margin-bottom:14px">' +
       (up ? 'Create your account' : 'Sign in') + '</h2>' + (up ? inp("a-n", "Your name", "text") : '') +
-      inp("a-e", "Email", "email") + '<div class="pw">' +
+      inp("a-e", "Student Gmail Address", "email") + '<div class="pw">' +
       inp("a-p", "Password (6 or more characters)", "password") +
       '<button type="button" class="pwb" data-pw="a-p" aria-label="Show password">Show</button></div>' +
       (up
