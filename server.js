@@ -6,7 +6,15 @@ const CATS = ["School", "Academic", "Sports", "Seminar", "Workshop", "Social", "
 const SECRET = process.env.UNISYNC_SECRET || crypto.randomBytes(32).toString("hex");
 const DAY = 864e5;
 const RE = { id: /^[\w-]{1,40}$/, date: /^\d{4}-\d\d-\d\d$/, time: /^\d\d:\d\d$/, email: /^\S+@\S+\.\S+$/ };
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".webmanifest": "application/manifest+json"
+};
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
 
 const str = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
