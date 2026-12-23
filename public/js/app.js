@@ -866,9 +866,7 @@ function fixOtp() {
 
 // Draw the 'Verify your email' box shown in More and setup.
 function verifyHtml() {
-  return '<div class="card" style="margin:10px 0"><b>Verify your email</b><p class="sub" style="margin:6px 0 10px">Verify your email to sync across devices and get email notifications.</p><div class="pw">' +
-      inp("v-p", "Your UniSync password", "password") +
-      '<button type="button" class="pwb" data-pw="v-p" aria-label="Show password">Show</button></div><button class="btn full" style="margin-top:0!important" data-act="vreq">Send verification code</button></div>';
+  return "";
 }
 
 // Ask the server to email a code.
