@@ -1460,7 +1460,7 @@ function schOpts(sel) {
 // Draw the 'I'm a student / I'm a school' setup screens.
 function onboard() {
   var h = '<div style="padding-top:6vh"><div style="text-align:center;margin-bottom:22px"><div class="logo" style="font-size:38px">📅 Uni<b>Sync</b></div><p class="sub" style="margin-top:6px">Your Campus, In Sync.</p></div>' +
-      (API && ME && !ME.v && navigator.onLine ? verifyHtml() : '');
+      '';
   if (!S.ob) {
     return h +
         '<div class="feat" style="margin:0 0 14px"><h2 style="font-size:19px">I’m a student</h2><p class="sub">See your school’s events and set reminders.</p><button class="btn" data-ob="student">Continue as student</button></div><div class="feat" style="margin:0"><h2 style="font-size:19px">I’m a school</h2><p class="sub">Register your school and post your own events.</p><button class="btn" data-ob="school">Register my school</button></div><p class="sub" style="margin-top:16px">' +
