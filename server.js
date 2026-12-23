@@ -94,18 +94,42 @@ function createServer(db, opts = {}) {
   }
 
   // POST /api/signup/request: save the account (not verified yet) and email the code.
-  async function signupRequest(req, res) {
-    const b = await readBody(req);
-    if (limited(req)) return tooMany(res);
-    const email = str(b.email, 120).toLowerCase(), pw = typeof b.password === "string" ? b.password : "";
-    if (!RE.email.test(email) || pw.length < 6 || pw.length > 100) return send(res, 400, { error: "Invalid email or password" });
-    const u = (await db.all("SELECT verified FROM users WHERE email=?", [email]))[0];
-    if (u && u.verified) return send(res, 409, { error: "That email is already registered. Sign in instead." });
-    const name = str(b.name, 60) || email.split("@")[0], salt = crypto.randomBytes(16).toString("hex");
-    await put(db, "users", { email }, { name, salt, hash: hashPw(pw, salt), created_at: Date.now(), idno: idnoOf(email), verified: 0 });
-    await sendOtp(email, name);
-    send(res, 200, { ok: true });
+ async function signupRequest(req, res) {
+  const b = await readBody(req);
+  if (limited(req)) return tooMany(res);
+
+  const email = str(b.email, 120).toLowerCase();
+  const pw = typeof b.password === "string" ? b.password : "";
+
+  if (!RE.email.test(email) || pw.length < 6 || pw.length > 100) {
+    return send(res, 400, { error: "Invalid email or password" });
   }
+
+  const existing = (await db.all(
+    "SELECT email FROM users WHERE email=?",
+    [email]
+  ))[0];
+
+  if (existing) {
+    return send(res, 409, {
+      error: "That email is already registered. Sign in instead."
+    });
+  }
+
+  const name = str(b.name, 60) || email.split("@")[0];
+  const salt = crypto.randomBytes(16).toString("hex");
+
+  await put(db, "users", { email }, {
+    name,
+    salt,
+    hash: hashPw(pw, salt),
+    created_at: Date.now(),
+    idno: idnoOf(email),
+    verified: 1
+  });
+
+  send(res, 200, { ok: true });
+}
   async function signupResend(req, res) {
     const b = await readBody(req);
     if (limited(req)) return tooMany(res);
